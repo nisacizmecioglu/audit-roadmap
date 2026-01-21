@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denetim Süreçleri Yol Haritası</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const FileText = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+        );
+
+        const ClipboardList = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+            </svg>
+        );
+
+        const Calendar = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+        );
+
+        const CalendarCheck = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+        );
+
+        const ChevronDown = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+        );
+
+        const ChevronUp = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+            </svg>
+        );
+
+        const AuditRoadmap = () => {
+            const [expandedPhase, setExpandedPhase] = useState(1);
+
+            const phases = [
+                {
+                    id: 1,
+                    title: "Denetim Formlar Ekranı",
+                    icon: FileText,
+                    color: "bg-blue-500",
+                    phase: "1 Şubat",
+                    devItems: [
+                        "Denetim formları liste ekranı açılacaktır. Şube, Durum, Puan, Yetkili vb. bilgilere göre takip edilebilecektir.",
+                        "Denetim yetkilileri \"Denetim Planla\" butonu ile kendileri formları oluşturacaklardır.",
+                        "Denetim form detay ekranı açılacak ve sorular yanıtlanarak tamamlanacaktır. Şube ile otomatik mail paylaşılacaktır."
+                    ],
+                    futureItems: [
+                        "Denetim form detay ekranında \"Toplu Dosya Yükle\" geliştirmesi ek geliştirme olarak yapılacaktır.",
+                        "Form yanıtına göre otomatik açıklama alanının doldurulması için çalışma yapılacaktır."
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Tutanaklar Ekranı",
+                    icon: ClipboardList,
+                    color: "bg-purple-500",
+                    phase: "Şubatın İlk Haftası",
+                    devItems: [
+                        "\"Tutanaklar\" liste ekranı açılacaktır. Şube ve Kategori bazında listeleme olacaktır.",
+                        "\"Yeni Tutanak\" ekranı ile tutanak kayıtları sisteme girilebilecek ve tutanak belgeleri dijital ortamda saklanacaktır. Kategoriye göre ürün ve adet seçimleri yapılabilecektir."
+                    ],
+                    futureItems: []
+                },
+                {
+                    id: 3,
+                    title: "Takvim Ekranı",
+                    icon: Calendar,
+                    color: "bg-green-500",
+                    phase: "Şubat Ayı İçerisinde",
+                    devItems: [
+                        "Tüm merkez kullanıcılarına \"Takvim\" ekranı açılacaktır. Günlük-Haftalık-Aylık olarak takvim görünümü sağlanabilecektir. Etkinlik tiplerine göre takvimde görüntüleme yapılabilecektir.",
+                        "\"Yeni Etkinlik\" ile çeşitli tiplerde etkinlik kaydı girilerek takvime işlenebilecektir. \"Denetim\" tipi seçilerek denetim planı da oluşturulmuş olacaktır.",
+                        "Sistemde tanımlanan organizasyona göre yöneticiler ekiplerinde yer alan kullanıcıların takvimini de görebilecektir."
+                    ],
+                    futureItems: []
+                },
+                {
+                    id: 4,
+                    title: "Denetim Planlama Ekranı",
+                    icon: CalendarCheck,
+                    color: "bg-orange-500",
+                    phase: "Şubat Ayı İçerisinde",
+                    devItems: [
+                        "Denetim Planı takvim ekranı açılacaktır. Denetim yöneticileri denetim yapılacak şube ve tarihleri planlayacaktır.",
+                        "Denetim Planı onay aşaması olacaktır. Onay sonrası denetim yetkilileri ile plan paylaşılacaktır.",
+                        "Skor Tablosu ekranı eklenerek şube denetim takibi yapılabilecektir."
+                    ],
+                    futureItems: []
+                }
+            ];
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-6">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="text-center mb-10">
+                            <h1 className="text-4xl font-bold text-slate-800 mb-2">
+                                Denetim Süreçleri Yol Haritası
+                            </h1>
+                            <p className="text-slate-600">Aşamalı Canlı Geçiş Planı</p>
+                        </div>
+
+                        <div className="relative">
+                            <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 via-green-500 to-orange-500 opacity-20" />
+
+                            <div className="space-y-4">
+                                {phases.map((phase) => {
+                                    const Icon = phase.icon;
+                                    const isExpanded = expandedPhase === phase.id;
+
+                                    return (
+                                        <div key={phase.id} className="relative">
+                                            <div className={`absolute left-6 top-6 w-3 h-3 rounded-full ${phase.color} ring-4 ring-white transform -translate-x-1/2 z-10`} />
+
+                                            <div className="ml-16">
+                                                <div className={`bg-white backdrop-blur-sm border-2 border-slate-200 rounded-xl overflow-hidden transition-all duration-300 ${isExpanded ? 'shadow-2xl' : 'shadow-lg hover:shadow-xl'}`}>
+                                                    <div
+                                                        onClick={() => setExpandedPhase(isExpanded ? null : phase.id)}
+                                                        className="flex items-center gap-4 p-5 cursor-pointer hover:bg-slate-50 transition-colors"
+                                                    >
+                                                        <div className={`w-12 h-12 ${phase.color} rounded-lg flex items-center justify-center flex-shrink-0 shadow-lg`}>
+                                                            <Icon className="text-white w-6 h-6" />
+                                                        </div>
+                                                        
+                                                        <div className="flex-1">
+                                                            <div className="flex items-center gap-2 mb-1">
+                                                                <span className="text-xs font-semibold text-slate-500">
+                                                                    {phase.phase}
+                                                                </span>
+                                                            </div>
+                                                            <h3 className="text-lg font-bold text-slate-800">
+                                                                {phase.title}
+                                                            </h3>
+                                                        </div>
+
+                                                        {isExpanded ? (
+                                                            <ChevronUp className="text-slate-500 w-5 h-5" />
+                                                        ) : (
+                                                            <ChevronDown className="text-slate-500 w-5 h-5" />
+                                                        )}
+                                                    </div>
+
+                                                    {isExpanded && (
+                                                        <div className="px-5 pb-5 space-y-4 animate-fadeIn border-t border-slate-200 pt-5">
+                                                            <div>
+                                                                <div className="flex items-center gap-2 mb-3">
+                                                                    <div className="w-8 h-px bg-green-500" />
+                                                                    <h4 className="text-sm font-semibold text-green-600">
+                                                                        Ana Maddeler
+                                                                    </h4>
+                                                                </div>
+                                                                <ul className="space-y-2">
+                                                                    {phase.devItems.map((item, idx) => (
+                                                                        <li key={idx} className="flex items-start gap-3 text-slate-700 text-sm">
+                                                                            <span className="text-green-500 mt-1">●</span>
+                                                                            <span className="flex-1">{item}</span>
+                                                                        </li>
+                                                                    ))}
+                                                                </ul>
+                                                            </div>
+
+                                                            {phase.futureItems.length > 0 && phase.futureItems.some(item => item) && (
+                                                                <div>
+                                                                    <div className="flex items-center gap-2 mb-3">
+                                                                        <div className="w-8 h-px bg-blue-500" />
+                                                                        <h4 className="text-sm font-semibold text-blue-600">
+                                                                            İlerleyen Süreçte
+                                                                        </h4>
+                                                                    </div>
+                                                                    <ul className="space-y-2">
+                                                                        {phase.futureItems.map((item, idx) => (
+                                                                            <li key={idx} className="flex items-start gap-3 text-slate-700 text-sm">
+                                                                                <span className="text-blue-500 mt-1">●</span>
+                                                                                <span className="flex-1">{item}</span>
+                                                                            </li>
+                                                                        ))}
+                                                                    </ul>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        <div className="mt-8 text-center">
+                            <p className="text-slate-500 text-sm">
+                                Detayları görmek için kartlara tıklayın
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<AuditRoadmap />, document.getElementById('root'));
+    </script>
+</body>
+</html>
